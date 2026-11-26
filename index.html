@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9e9">
+  <meta name="description" content="A joyful learning playground for little learners in Ghana. Explore stories, maths and games!">
+  <title>Little Learners | A happy place to grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" data-page="home" aria-label="Little Learners home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>little<span class="brand-highlight">learners</span><small>LEARN • PLAY • GROW</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home" data-page="home" class="nav-link active">Home</a>
+      <a href="#reading" data-page="reading" class="nav-link">Reading</a>
+      <a href="#maths" data-page="maths" class="nav-link">Maths</a>
+      <a href="#games" data-page="games" class="nav-link">Games</a>
+      <a href="#rewards" data-page="rewards" class="nav-link">My Rewards</a>
+    </nav>
+    <button class="header-stars" type="button" data-page="rewards" aria-label="See your stars">
+      <span aria-hidden="true">⭐</span> <span id="header-star-count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="page active" id="home" data-screen="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span aria-hidden="true">🌈</span> YOUR HAPPY PLACE TO LEARN</span>
+          <h1>Hello, Little<br><span class="title-highlight">Learner!</span> <span class="wave" aria-hidden="true">👋🏾</span></h1>
+          <p>Ready for a little adventure? Read a story, solve a puzzle and collect shiny stars as you go!</p>
+          <button type="button" class="button button-primary" data-page="reading">Let’s explore <span aria-hidden="true">→</span></button>
+          <div class="hero-note"><span aria-hidden="true">✨</span> Made for curious minds in Ghana</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of books, a pencil and a smiling sun">
+          <span class="sun-face" aria-hidden="true">☀️</span>
+          <span class="hero-book" aria-hidden="true">📚</span>
+          <span class="hero-pencil" aria-hidden="true">✏️</span>
+          <span class="hero-star star-one" aria-hidden="true">✦</span>
+          <span class="hero-star star-two" aria-hidden="true">✧</span>
+          <div class="art-caption">Small steps, big<br>bright ideas!</div>
+        </div>
+      </div>
+
+      <section class="home-section explore-section">
+        <div class="section-heading">
+          <div><span class="eyebrow">PICK YOUR ADVENTURE</span><h2>What shall we learn today?</h2></div>
+          <span class="heading-doodle" aria-hidden="true">✿</span>
+        </div>
+        <div class="adventure-grid">
+          <button class="adventure-card reading-card" data-page="reading" type="button">
+            <span class="card-icon" aria-hidden="true">📖</span><span class="card-tag">STORIES & WORDS</span>
+            <strong>Reading Corner</strong><span>Travel through stories and discover new words.</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="adventure-card maths-card" data-page="maths" type="button">
+            <span class="card-icon" aria-hidden="true">🔢</span><span class="card-tag">NUMBERS & PUZZLES</span>
+            <strong>Maths Playground</strong><span>Count, add and take away with a smile.</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="adventure-card games-card" data-page="games" type="button">
+            <span class="card-icon" aria-hidden="true">🎮</span><span class="card-tag">LET’S PLAY</span>
+            <strong>Games Corner</strong><span>Play clever games and show what you know.</span><span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="home-bottom">
+        <article class="challenge-card">
+          <div class="challenge-emoji" aria-hidden="true">🧠</div>
+          <div><span class="eyebrow">TODAY’S LITTLE CHALLENGE</span><h3>Give your brain a bright start!</h3><p>Try one activity in each learning corner. You can do it!</p></div>
+          <button type="button" class="button button-light" data-page="maths">Start a challenge <span aria-hidden="true">→</span></button>
+          <span class="challenge-spark" aria-hidden="true">✦</span>
+        </article>
+        <button class="star-summary" type="button" data-page="rewards">
+          <span class="star-bubble" aria-hidden="true">⭐</span><span><small>YOUR STAR JAR</small><strong><span id="home-star-count">0</span> <span class="star-word">stars</span></strong><em>Every little try counts!</em></span><span class="summary-arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+    </section>
+
+    <section class="page" id="reading" data-screen="reading">
+      <div class="page-intro intro-reading">
+        <span class="eyebrow">📚 A STORY CAN TAKE YOU ANYWHERE</span>
+        <h1>Reading <span>Corner</span></h1>
+        <p>Find a cosy spot, pick a story and let your imagination fly.</p>
+      </div>
+      <div id="story-library" class="story-grid"></div>
+      <div id="story-reader" class="story-reader" hidden></div>
+    </section>
+
+    <section class="page" id="maths" data-screen="maths">
+      <div class="page-intro intro-maths">
+        <span class="eyebrow">🔢 READY, SET, THINK!</span>
+        <h1>Maths <span>Playground</span></h1>
+        <p>Numbers are all around us. Let’s play with them!</p>
+      </div>
+      <div class="score-pill">⭐ Maths stars: <strong id="maths-score">0</strong></div>
+      <div class="math-mode-grid">
+        <button type="button" class="mode-card count-mode" data-math="count"><span aria-hidden="true">🍊</span><strong>Counting</strong><small>Count the objects</small></button>
+        <button type="button" class="mode-card add-mode" data-math="add"><span aria-hidden="true">➕</span><strong>Addition</strong><small>Put numbers together</small></button>
+        <button type="button" class="mode-card subtract-mode" data-math="subtract"><span aria-hidden="true">➖</span><strong>Subtraction</strong><small>Take some away</small></button>
+      </div>
+      <div class="activity-panel" id="math-activity">
+        <div class="empty-activity"><span aria-hidden="true">🧩</span><h2>Choose a maths game</h2><p>Pick counting, addition or subtraction to begin.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="games" data-screen="games">
+      <div class="page-intro intro-games">
+        <span class="eyebrow">🎈 PLAY A LITTLE, LEARN A LOT</span>
+        <h1>Games <span>Corner</span></h1>
+        <p>Pick a game and give your clever brain a workout.</p>
+      </div>
+      <div class="game-tabs" role="tablist" aria-label="Choose a game">
+        <button type="button" class="game-tab active" data-game="match" role="tab" aria-selected="true">🧩 Match the Word</button>
+        <button type="button" class="game-tab" data-game="missing" role="tab" aria-selected="false">🔤 Missing Letter</button>
+        <button type="button" class="game-tab" data-game="quiz" role="tab" aria-selected="false">⚡ Quick Quiz</button>
+      </div>
+      <div class="game-panel" id="game-panel"></div>
+    </section>
+
+    <section class="page" id="rewards" data-screen="rewards">
+      <div class="page-intro intro-rewards">
+        <span class="eyebrow">🌟 LOOK HOW FAR YOU’VE COME!</span>
+        <h1>My <span>Rewards</span></h1>
+        <p>Every story, answer and try helps your star jar grow.</p>
+      </div>
+      <div class="rewards-overview">
+        <div class="big-star-card"><span aria-hidden="true">⭐</span><small>YOUR TOTAL STARS</small><strong id="reward-star-count">0</strong><p>Keep learning, superstar!</p></div>
+        <div class="progress-card">
+          <h2>Your learning journey</h2>
+          <div class="progress-stat"><span aria-hidden="true">📚</span><span>Stories read</span><strong id="stories-read-count">0</strong></div>
+          <div class="progress-stat"><span aria-hidden="true">🎯</span><span>Activities completed</span><strong id="activities-count">0</strong></div>
+          <div class="progress-stat"><span aria-hidden="true">🏆</span><span>Best quiz score</span><strong id="best-quiz-score">—</strong></div>
+        </div>
+      </div>
+      <div class="badge-section">
+        <div class="section-heading"><div><span class="eyebrow">YOUR SPECIAL MOMENTS</span><h2>Achievement badges</h2></div></div>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">🔒</span> Your progress stays on this device. We never ask for your name.</p>
+      <button type="button" class="button button-reset" id="reset-progress">Start fresh</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home" data-page="home">✦ Little Learners</a>
+    <p>Made with a little sunshine for curious kids everywhere. <span aria-hidden="true">💛</span></p>
+    <span class="footer-motto">LEARN • PLAY • GROW</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
